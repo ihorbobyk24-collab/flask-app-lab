@@ -1,0 +1,102 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<header class="resume-header">
+    <div class="row align-items-center">
+        <div class="col-md-3 text-center">
+            <img src="{{ url_for('static', filename='images/profile.jpg') }}"
+                 alt="Фото Бобика Ігоря"
+                 class="profile-photo">
+        </div>
+
+        <div class="col-md-9">
+            <h1>Бобик Ігор</h1>
+            <h5 class="text-secondary">
+                Студент спеціальності «Інженерія програмного забезпечення»
+            </h5>
+            <p>Майбутній розробник програмного забезпечення</p>
+        </div>
+    </div>
+</header>
+
+<nav class="section-nav">
+    <a href="#about">Про себе</a>
+    <a href="#education">Освіта</a>
+    <a href="#skills">Навички</a>
+    <a href="#technologies">Технології</a>
+    <a href="#projects">Проєкти</a>
+</nav>
+
+<section id="about" class="resume-section">
+    <h2>Про себе</h2>
+    <p>
+        Я студент третього курсу спеціальності
+        «Інженерія програмного забезпечення».
+        Цікавлюся програмуванням, веброзробкою та сучасними
+        інформаційними технологіями. Прагну розвивати свої
+        професійні навички та отримувати практичний досвід
+        у розробці програмного забезпечення.
+    </p>
+</section>
+
+<section id="education" class="resume-section">
+    <h2>Освіта</h2>
+
+    <h5>Карпатський національний університет
+        імені Василя Стефаника</h5>
+
+    <p class="mb-1">
+        Спеціальність: Інженерія програмного забезпечення
+    </p>
+    <p class="mb-1">Освітній рівень: Бакалавр</p>
+    <p class="mb-0">Курс: 3</p>
+</section>
+
+<section id="skills" class="resume-section">
+    <h2>Навички</h2>
+    <ul>
+        <li>Основи об'єктно-орієнтованого програмування</li>
+        <li>Розробка вебсторінок</li>
+        <li>Робота з алгоритмами та структурами даних</li>
+        <li>Робота із системою контролю версій Git</li>
+        <li>Самостійне навчання та вирішення задач</li>
+    </ul>
+</section>
+
+<section id="technologies" class="resume-section">
+    <h2>Технології</h2>
+
+    <div class="technologies">
+        {% for tech in ['Python', 'Flask', 'HTML', 'CSS',
+                        'JavaScript', 'Bootstrap', 'C',
+                        'C++', 'Java', 'Git', 'GitHub'] %}
+            <span class="tech-item">{{ tech }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="projects" class="resume-section">
+    <h2>Навчальні проєкти</h2>
+
+    <h5>Вебзастосунок на Flask</h5>
+    <p>
+        Створення вебзастосунку з використанням Python,
+        Flask та шаблонів Jinja2.
+    </p>
+
+    <h5>Розробка вебсторінок</h5>
+    <p>
+        Створення адаптивних вебсторінок із використанням
+        HTML, CSS та JavaScript.
+    </p>
+
+    <h5>Консольні застосунки</h5>
+    <p>
+        Розробка навчальних програм мовами C, C++ та Java,
+        реалізація алгоритмів і структур даних.
+    </p>
+</section>
+
+{% endblock %}

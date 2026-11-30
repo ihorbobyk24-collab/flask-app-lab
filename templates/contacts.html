@@ -1,0 +1,79 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">Контакти</h1>
+
+<div class="row g-4">
+
+    <div class="col-md-5">
+        <section class="resume-section">
+            <h2>Контактна інформація</h2>
+
+            <p><strong>Ім'я:</strong> Бобик Ігор</p>
+
+            <p>
+                <strong>Email:</strong><br>
+                <a href="mailto:ihorbobyk0304@gmail.com">
+                    ihorbobyk0304@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>GitHub:</strong><br>
+                <a href="https://github.com/ihorbobyk24-collab"
+                   target="_blank" rel="noopener noreferrer">
+                    ihorbobyk24-collab
+                </a>
+            </p>
+        </section>
+    </div>
+
+    <div class="col-md-7">
+        <section class="resume-section">
+            <h2>Написати повідомлення</h2>
+
+            <form onsubmit="event.preventDefault();
+                  alert('Дякую! Це демонстраційна форма.');">
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">
+                        Ваше ім'я
+                    </label>
+                    <input type="text" class="form-control"
+                           id="name" name="name"
+                           placeholder="Введіть ваше ім'я" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Електронна пошта
+                    </label>
+                    <input type="email" class="form-control"
+                           id="email" name="email"
+                           placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="message" class="form-label">
+                        Повідомлення
+                    </label>
+                    <textarea class="form-control"
+                              id="message" name="message"
+                              rows="5"
+                              placeholder="Введіть повідомлення"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-dark">
+                    Надіслати
+                </button>
+
+            </form>
+        </section>
+    </div>
+
+</div>
+
+{% endblock %}
