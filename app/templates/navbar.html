@@ -28,6 +28,10 @@
                     <a class="nav-link {% if request.endpoint == 'contacts' %}active{% endif %}"
                        href="{{ url_for('contacts') }}">Контакти</a>
                 </li>
+                <li class="nav-item">
+                     <a class="nav-link {% if request.blueprint == 'users' %}active{% endif %}"
+                        href="{{ url_for('users.greetings', name='John', age=30) }}">Користувачі</a>
+                </li>
 
             </ul>
         </div>

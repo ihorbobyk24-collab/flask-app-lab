@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">Користувачі</h1>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="bg-white border rounded-3 p-4">
+            <h2 class="h5">Меню користувачів</h2>
+
+            <div class="nav flex-column gap-2">
+
+                <a class="btn btn-outline-dark"
+                   href="{{ url_for('users.greetings', name='John', age=30) }}">
+                    Привітати John
+                </a>
+
+                <a class="btn btn-outline-dark"
+                   href="{{ url_for('users.greetings', name='John') }}">
+                    John без віку
+                </a>
+
+                <a class="btn btn-outline-dark"
+                   href="{{ url_for('users.admin') }}">
+                    Адміністратор
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="bg-white border rounded-3 p-4">
+
+            <h2>Привіт!</h2>
+
+            <p class="fs-5">
+                Користувач: <strong>{{ name }}</strong>
+            </p>
+
+            {% if age is not none %}
+                <p class="text-success fs-5">
+                    Вік: {{ age }}
+                </p>
+            {% else %}
+                <p class="text-danger fs-5">
+                    Вік не вказано
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
