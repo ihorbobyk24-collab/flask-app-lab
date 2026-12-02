@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">Товари</h1>
+
+<div class="row g-4">
+
+    {% for product in products %}
+
+    <div class="col-md-4">
+        <div class="bg-white border rounded-3 p-4 h-100">
+
+            <h2 class="h4">{{ product.name }}</h2>
+
+            <p class="fs-5 fw-bold">
+                Ціна: ${{ product.price }}
+            </p>
+
+            <p>{{ product.content }}</p>
+
+            <a href="{{ url_for('products.product_detail', product_id=product.id) }}"
+               class="btn btn-dark">
+                Детальніше
+            </a>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

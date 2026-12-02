@@ -32,7 +32,10 @@
                      <a class="nav-link {% if request.blueprint == 'users' %}active{% endif %}"
                         href="{{ url_for('users.greetings', name='John', age=30) }}">Користувачі</a>
                 </li>
-
+                <li class="nav-item">
+                     <a class="nav-link {% if request.blueprint == 'products' %}active{% endif %}"
+                         href="{{ url_for('products.product_list') }}">Товари</a>
+                </li>
             </ul>
         </div>
     </div>
