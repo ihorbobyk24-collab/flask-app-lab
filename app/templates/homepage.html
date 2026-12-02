@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">Головна сторінка</h1>
+
+<div class="bg-white border rounded-3 p-4 mb-4">
+    <h2 class="h4">Вітаю на моєму вебсайті!</h2>
+    <hr>
+
+    <p>
+        Цей вебдодаток розроблено за допомогою Python
+        та фреймворку Flask.
+    </p>
+
+    <p>
+        У межах лабораторної роботи №3 реалізовується
+        модульна структура вебдодатка з використанням
+        Blueprints та модульного тестування.
+    </p>
+
+    <a href="{{ url_for('main') }}" class="btn btn-dark">
+        Переглянути резюме
+    </a>
+
+    <a href="{{ url_for('contacts') }}" class="btn btn-outline-dark">
+        Контакти
+    </a>
+</div>
+
+<div class="bg-white border rounded-3 p-4">
+    <h2 class="h4">Інформація про браузер</h2>
+    <hr>
+
+    <p class="text-break mb-0">{{ agent }}</p>
+</div>
+
+{% endblock %}
