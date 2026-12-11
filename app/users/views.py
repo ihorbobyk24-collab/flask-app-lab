@@ -53,9 +53,8 @@ def get_user_cookies():
     return {
         key: value
         for key, value in request.cookies.items()
-        if key != session_cookie
+        if key not in [session_cookie, 'profile_theme']
     }
-
 
 @user_bp.route('/profile')
 def profile():
@@ -63,11 +62,14 @@ def profile():
         flash('Спочатку увійдіть у систему!', 'danger')
         return redirect(url_for('users.login'))
 
+    theme = 'dark' if request.cookies.get('profile_theme') == 'dark' else 'light'
+
     return render_template(
         'users/profile.html',
         title='Профіль',
         username=session['username'],
-        cookies=get_user_cookies()
+        cookies=get_user_cookies(),
+        theme=theme
     )
 
 
@@ -89,7 +91,7 @@ def add_cookie():
     max_age = request.form.get('max_age', type=int)
 
     if (not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', key)
-            or key == current_app.config['SESSION_COOKIE_NAME']
+            or key in [current_app.config['SESSION_COOKIE_NAME'], 'profile_theme']
             or not value
             or len(value.encode('utf-8')) > 500
             or max_age is None
@@ -135,5 +137,22 @@ def delete_all_cookies():
         response.delete_cookie(key)
 
     flash('Усі користувацькі кукі успішно видалено!', 'success')
+
+    return response
+
+@user_bp.route('/set-theme/<theme>', methods=['POST'])
+def set_theme(theme):
+    if 'username' not in session:
+        flash('Спочатку увійдіть у систему!', 'danger')
+        return redirect(url_for('users.login'))
+
+    if theme not in ['light', 'dark']:
+        flash('Невідома кольорова схема!', 'danger')
+        return redirect(url_for('users.profile'))
+
+    response = redirect(url_for('users.profile'))
+    response.set_cookie('profile_theme', theme, max_age=31536000)
+
+    flash('Кольорову схему успішно змінено!', 'success')
 
     return response

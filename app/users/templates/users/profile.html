@@ -8,6 +8,21 @@
 
         <p>Ви перебуваєте у своєму особистому профілі.</p>
 
+        <div class="d-flex gap-2 mb-3">
+            <form method="POST" action="{{ url_for('users.set_theme', theme='light') }}">
+                <button type="submit" class="btn btn-outline-secondary">
+                    ☀ Світла тема
+                </button>
+            </form>
+
+            <form method="POST" action="{{ url_for('users.set_theme', theme='dark') }}">
+                <button type="submit" class="btn btn-outline-secondary">
+                    ☾ Темна тема
+                </button>
+            </form>
+        </div>
+
+
         <form method="POST" action="{{ url_for('users.logout') }}">
             <button type="submit" class="btn btn-danger">
                 Вийти

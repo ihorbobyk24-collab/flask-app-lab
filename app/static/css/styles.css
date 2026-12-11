@@ -126,3 +126,39 @@ html {
         padding: 18px;
     }
 }
+/* Темна тема лаб4 */
+
+body[data-bs-theme="dark"] {
+    background-color: #121820;
+    color: #e5e7eb;
+}
+
+body[data-bs-theme="dark"] .card {
+    background-color: #242c37;
+    color: #e5e7eb;
+    border-color: #414b57;
+}
+
+body[data-bs-theme="dark"] h2,
+body[data-bs-theme="dark"] h3 {
+    color: #f1f5f9;
+    border-color: #414b57;
+}
+
+body[data-bs-theme="dark"] .form-control {
+    background-color: #121820;
+    color: #f1f5f9;
+    border-color: #414b57;
+}
+
+body[data-bs-theme="dark"] .form-control::placeholder {
+    color: #9ca3af;
+}
+
+body[data-bs-theme="dark"] .table {
+    --bs-table-bg: #242c37;
+    --bs-table-color: #e5e7eb;
+    --bs-table-striped-bg: #303a47;
+    --bs-table-striped-color: #e5e7eb;
+    --bs-table-border-color: #414b57;
+}
