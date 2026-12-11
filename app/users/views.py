@@ -1,4 +1,5 @@
-from flask import render_template, request, redirect, url_for
+
+from flask import render_template, request, redirect, url_for, session, flash
 from . import user_bp
 
 
@@ -20,3 +21,43 @@ def admin():
     return redirect(
         url_for('users.greetings', name='administrator', age=45)
     )
+
+
+@user_bp.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+
+        if username == 'user1' and password == '1234':
+            session['username'] = username
+            flash('Ви успішно увійшли в систему!', 'success')
+            return redirect(url_for('users.profile'))
+
+        flash("Неправильне ім'я користувача або пароль!", 'danger')
+        return redirect(url_for('users.login'))
+
+    return render_template(
+        'users/login.html',
+        title='Вхід'
+    )
+
+
+@user_bp.route('/profile')
+def profile():
+    if 'username' not in session:
+        flash('Спочатку увійдіть у систему!', 'danger')
+        return redirect(url_for('users.login'))
+
+    return render_template(
+        'users/profile.html',
+        title='Профіль',
+        username=session['username']
+    )
+
+
+@user_bp.route('/logout', methods=['POST'])
+def logout():
+    session.pop('username', None)
+    flash('Ви успішно вийшли із системи!', 'info')
+    return redirect(url_for('users.login'))

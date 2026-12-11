@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <h2>Ласкаво просимо, {{ username }}!</h2>
+
+        <p>Ви перебуваєте у своєму особистому профілі.</p>
+
+        <form method="POST" action="{{ url_for('users.logout') }}">
+            <button type="submit" class="btn btn-danger">
+                Вийти
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
