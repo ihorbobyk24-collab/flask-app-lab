@@ -1,5 +1,9 @@
 
-from flask import render_template, request, redirect, url_for, session, flash
+import re
+from flask import (
+    render_template, request, redirect,
+    url_for, session, flash, current_app
+)
 from . import user_bp
 
 
@@ -43,6 +47,16 @@ def login():
     )
 
 
+def get_user_cookies():
+    session_cookie = current_app.config['SESSION_COOKIE_NAME']
+
+    return {
+        key: value
+        for key, value in request.cookies.items()
+        if key != session_cookie
+    }
+
+
 @user_bp.route('/profile')
 def profile():
     if 'username' not in session:
@@ -52,7 +66,8 @@ def profile():
     return render_template(
         'users/profile.html',
         title='Профіль',
-        username=session['username']
+        username=session['username'],
+        cookies=get_user_cookies()
     )
 
 
@@ -61,3 +76,64 @@ def logout():
     session.pop('username', None)
     flash('Ви успішно вийшли із системи!', 'info')
     return redirect(url_for('users.login'))
+
+
+@user_bp.route('/add-cookie', methods=['POST'])
+def add_cookie():
+    if 'username' not in session:
+        flash('Спочатку увійдіть у систему!', 'danger')
+        return redirect(url_for('users.login'))
+
+    key = request.form.get('key', '').strip()
+    value = request.form.get('value', '')
+    max_age = request.form.get('max_age', type=int)
+
+    if (not re.fullmatch(r'[a-zA-Z0-9_-]{1,64}', key)
+            or key == current_app.config['SESSION_COOKIE_NAME']
+            or not value
+            or len(value.encode('utf-8')) > 500
+            or max_age is None
+            or max_age <= 0):
+        flash('Введіть коректні дані кукі!', 'danger')
+        return redirect(url_for('users.profile'))
+
+    response = redirect(url_for('users.profile'))
+    response.set_cookie(key, value, max_age=max_age)
+
+    flash(f'Кукі "{key}" успішно додано!', 'success')
+
+    return response
+
+
+@user_bp.route('/delete-cookie', methods=['POST'])
+def delete_cookie():
+    if 'username' not in session:
+        flash('Спочатку увійдіть у систему!', 'danger')
+        return redirect(url_for('users.login'))
+
+    key = request.form.get('key', '').strip()
+    response = redirect(url_for('users.profile'))
+
+    if key in get_user_cookies():
+        response.delete_cookie(key)
+        flash(f'Кукі "{key}" успішно видалено!', 'success')
+    else:
+        flash('Кукі з таким ключем не знайдено!', 'warning')
+
+    return response
+
+
+@user_bp.route('/delete-all-cookies', methods=['POST'])
+def delete_all_cookies():
+    if 'username' not in session:
+        flash('Спочатку увійдіть у систему!', 'danger')
+        return redirect(url_for('users.login'))
+
+    response = redirect(url_for('users.profile'))
+
+    for key in get_user_cookies():
+        response.delete_cookie(key)
+
+    flash('Усі користувацькі кукі успішно видалено!', 'success')
+
+    return response
