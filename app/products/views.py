@@ -22,7 +22,7 @@ products = [
     },
     {
         "id": 3,
-        "name": "PC",
+       "name": "Gaming PC",
         "price": 1800,
         "content": "Настільний комп’ютер для ігор або роботи з графікою: RTX 4070, 32 ГБ RAM, 1 ТБ SSD."
     }
