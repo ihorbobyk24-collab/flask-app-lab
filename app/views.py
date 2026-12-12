@@ -12,6 +12,7 @@ def main():
     return render_template('resume.html', title='Резюме')
 
 
+@app.route('/contact', methods=['GET', 'POST'])
 @app.route('/contacts', methods=['GET', 'POST'])
 def contacts():
     form = ContactForm()

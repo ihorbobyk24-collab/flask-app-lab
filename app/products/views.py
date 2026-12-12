@@ -29,7 +29,7 @@ products = [
 ]
 
 
-@product_bp.route('/')
+@product_bp.route('', strict_slashes=False)
 def product_list():
     with products_table(products) as table:
         items = table.all()
