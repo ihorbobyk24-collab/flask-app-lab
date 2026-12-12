@@ -47,7 +47,10 @@
             <h3 class="h5">Опис товару</h3>
 
             <p>{{ product.content }}</p>
-
+            <a href="{{ url_for('.product_edit', product_id=product.id) }}"
+            class="btn btn-warning">
+                Редагувати
+            </a>
             <a href="{{ url_for('.product_list') }}"
                class="btn btn-dark">
                 Назад до товарів

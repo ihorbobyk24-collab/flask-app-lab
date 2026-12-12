@@ -111,3 +111,55 @@ def product_add():
         title='Додавання товару',
         form=form
     )
+@product_bp.route('/<int:product_id>/edit', methods=['GET', 'POST'])
+def product_edit(product_id):
+    with products_table(products) as table:
+        product = table.get(Query().id == product_id)
+
+    if product is None:
+        abort(404)
+
+    form = ProductForm(data={
+        "name": product["name"],
+        "content": product["content"],
+        "price": product["price"],
+        "category": product["category"],
+        "quantity": product["quantity"]
+    })
+
+    if form.validate_on_submit():
+        try:
+            image_path = product["image"]
+
+            if form.image.data:
+                image_path = save_product_image(form.image.data)
+
+            with products_table(products) as table:
+                table.update({
+                    "name": form.name.data,
+                    "content": form.content.data,
+                    "price": float(form.price.data),
+                    "category": form.category.data,
+                    "quantity": form.quantity.data,
+                    "image": image_path
+                }, Query().id == product_id)
+
+            flash("Товар успішно оновлено!", "success")
+
+        except OSError:
+            flash("Помилка під час оновлення товару.", "danger")
+
+        return redirect(url_for(
+            '.product_detail',
+            product_id=product_id
+        ))
+
+    if request.method == "POST":
+        flash("Перевірте правильність заповнення форми.", "danger")
+
+    return render_template(
+        'products/product_form.html',
+        title='Редагування товару',
+        form=form,
+        product=product
+    )

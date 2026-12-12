@@ -19,6 +19,18 @@
             {{ render_field(form.price) }}
             {{ render_field(form.category, css_class="form-select") }}
             {{ render_field(form.quantity) }}
+            {% if product is defined and product.image %}
+                <p>Поточне зображення:</p>
+
+                <img src="{{ url_for('.static', filename=product.image) }}"
+                    alt="{{ product.name }}"
+                    class="rounded mb-3"
+                    style="height: 150px; object-fit: contain;">
+
+                <p class="text-muted small">
+                    Якщо не вибрати нове зображення, залишиться попереднє.
+                </p>
+            {% endif %}
             {{ render_field(form.image, accept=".png,.jpg,.jpeg") }}
 
             {{ form.submit(class="btn btn-dark") }}
