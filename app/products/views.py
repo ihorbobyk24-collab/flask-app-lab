@@ -1,6 +1,7 @@
 from flask import render_template, abort
 from . import product_bp
-
+from tinydb import Query
+from .database import products_table
 
 products = [
     {
@@ -26,19 +27,20 @@ products = [
 
 @product_bp.route('/')
 def product_list():
+    with products_table(products) as table:
+        items = table.all()
+
     return render_template(
         'products/products.html',
         title='Товари',
-        products=products
+        products=items
     )
 
 
 @product_bp.route('/<int:product_id>')
 def product_detail(product_id):
-    product = next(
-        (p for p in products if p['id'] == product_id),
-        None
-    )
+    with products_table(products) as table:
+        product = table.get(Query().id == product_id)
 
     if product is None:
         abort(404)
