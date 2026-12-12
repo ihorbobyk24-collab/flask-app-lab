@@ -5,22 +5,57 @@
 <h1 class="mb-4">{{ product.name }}</h1>
 
 <div class="bg-white border rounded-3 p-4">
+    <div class="row g-4">
 
-    <h2 class="h4">Інформація про товар</h2>
+        <div class="col-md-5">
 
-    <p><strong>ID товару:</strong> {{ product.id }}</p>
+            {% if product.image %}
+                <img src="{{ url_for('.static', filename=product.image) }}"
+                     alt="{{ product.name }}"
+                     class="img-fluid rounded w-100"
+                     style="height: 350px; object-fit: contain;">
+            {% else %}
+                <div class="bg-body-tertiary rounded d-flex
+                            align-items-center justify-content-center"
+                     style="height: 350px;">
+                    Зображення відсутнє
+                </div>
+            {% endif %}
 
-    <p><strong>Назва:</strong> {{ product.name }}</p>
+        </div>
 
-    <p><strong>Ціна:</strong> ${{ product.price }}</p>
+        <div class="col-md-7">
 
-    <p><strong>Опис:</strong> {{ product.content }}</p>
+            <h2 class="h3">{{ product.name }}</h2>
 
-    <a href="{{ url_for('products.product_list') }}"
-       class="btn btn-dark">
-        Повернутися до товарів
-    </a>
+            <p class="fs-4 fw-bold">
+                Ціна: ${{ "%.2f"|format(product.price) }}
+            </p>
 
+            <p><strong>ID:</strong> {{ product.id }}</p>
+
+            <p><strong>Категорія:</strong> {{ product.category }}</p>
+
+            <p><strong>Кількість:</strong> {{ product.quantity }} шт.</p>
+
+            <p><strong>Дата додавання:</strong>
+                {{ product.created_at | replace('T', ' ') }}
+            </p>
+
+            <hr>
+
+            <h3 class="h5">Опис товару</h3>
+
+            <p>{{ product.content }}</p>
+
+            <a href="{{ url_for('.product_list') }}"
+               class="btn btn-dark">
+                Назад до товарів
+            </a>
+
+        </div>
+
+    </div>
 </div>
 
 {% endblock %}

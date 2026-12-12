@@ -5,3 +5,4 @@ __pycache__/
 instance/
 *.log
 data/products.json
+app/products/static/uploads/

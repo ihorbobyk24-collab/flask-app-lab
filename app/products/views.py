@@ -2,7 +2,11 @@ from flask import render_template, abort
 from . import product_bp
 from tinydb import Query
 from .database import products_table
-
+from pathlib import Path
+from datetime import datetime
+from uuid import uuid4
+from flask import flash, redirect, url_for, request
+from .forms import ProductForm
 products = [
     {
         "id": 1,
@@ -49,4 +53,61 @@ def product_detail(product_id):
         'products/detail_product.html',
         title=product['name'],
         product=product
+    )
+def save_product_image(image):
+    upload_dir = Path(__file__).parent / "static" / "uploads"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+
+    extension = Path(image.filename).suffix.lower()
+    filename = f"{uuid4().hex}{extension}"
+
+    image.save(upload_dir / filename)
+
+    return f"uploads/{filename}"
+
+
+@product_bp.route('/add', methods=['GET', 'POST'])
+def product_add():
+    form = ProductForm()
+
+    if form.validate_on_submit():
+        try:
+            image_path = ""
+
+            if form.image.data:
+                image_path = save_product_image(form.image.data)
+
+            with products_table(products) as table:
+                product_id = max(
+                    (item["id"] for item in table.all()),
+                    default=0
+                ) + 1
+
+                table.insert({
+                    "id": product_id,
+                    "name": form.name.data,
+                    "content": form.content.data,
+                    "price": float(form.price.data),
+                    "category": form.category.data,
+                    "quantity": form.quantity.data,
+                    "image": image_path,
+                    "created_at": datetime.now().isoformat(
+                        timespec="seconds"
+                    )
+                })
+
+            flash("Товар успішно додано!", "success")
+
+        except OSError:
+            flash("Помилка під час збереження товару.", "danger")
+
+        return redirect(url_for('.product_list'))
+
+    if request.method == "POST":
+        flash("Перевірте правильність заповнення форми.", "danger")
+
+    return render_template(
+        'products/product_form.html',
+        title='Додавання товару',
+        form=form
     )

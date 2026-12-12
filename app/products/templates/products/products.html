@@ -4,6 +4,11 @@
 
 <h1 class="mb-4">Товари</h1>
 
+<a href="{{ url_for('.product_add') }}"
+   class="btn btn-dark mb-4">
+    + Додати товар
+</a>
+
 <div class="row g-4">
 
     {% for product in products %}
@@ -11,10 +16,31 @@
     <div class="col-md-4">
         <div class="bg-white border rounded-3 p-4 h-100">
 
+            {% if product.image %}
+                <img src="{{ url_for('.static', filename=product.image) }}"
+                     class="card-img-top mb-3"
+                     alt="{{ product.name }}"
+                     style="height: 200px; object-fit: contain;">
+            {% else %}
+                <div class="bg-body-tertiary rounded mb-3 d-flex
+                            align-items-center justify-content-center"
+                     style="height: 200px;">
+                    Зображення відсутнє
+                </div>
+            {% endif %}
+
             <h2 class="h4">{{ product.name }}</h2>
 
             <p class="fs-5 fw-bold">
-                Ціна: ${{ product.price }}
+                Ціна: ${{ "%.2f"|format(product.price) }}
+            </p>
+
+            <p>Категорія: {{ product.category }}</p>
+
+            <p>Кількість: {{ product.quantity }} шт.</p>
+
+            <p class="text-muted small">
+                Додано: {{ product.created_at | replace('T', ' ') }}
             </p>
 
             <p>{{ product.content }}</p>
