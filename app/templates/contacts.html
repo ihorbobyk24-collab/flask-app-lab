@@ -1,6 +1,6 @@
 
 {% extends 'base.html' %}
-
+{% from 'macros.html' import render_field %}
 {% block content %}
 
 <h1 class="mb-4">Контакти</h1>
@@ -34,43 +34,23 @@
         <section class="resume-section">
             <h2>Написати повідомлення</h2>
 
-            <form onsubmit="event.preventDefault();
-                  alert('Дякую! Це демонстраційна форма.');">
+            <form method="POST" action="{{ url_for('contacts') }}" novalidate>
 
-                <div class="mb-3">
-                    <label for="name" class="form-label">
-                        Ваше ім'я
-                    </label>
-                    <input type="text" class="form-control"
-                           id="name" name="name"
-                           placeholder="Введіть ваше ім'я" required>
-                </div>
+            {{ form.hidden_tag() }}
 
-                <div class="mb-3">
-                    <label for="email" class="form-label">
-                        Електронна пошта
-                    </label>
-                    <input type="email" class="form-control"
-                           id="email" name="email"
-                           placeholder="example@gmail.com" required>
-                </div>
+            {{ render_field(form.name, placeholder="Введіть ваше ім'я") }}
 
-                <div class="mb-3">
-                    <label for="message" class="form-label">
-                        Повідомлення
-                    </label>
-                    <textarea class="form-control"
-                              id="message" name="message"
-                              rows="5"
-                              placeholder="Введіть повідомлення"
-                              required></textarea>
-                </div>
+            {{ render_field(form.email, placeholder="example@gmail.com") }}
 
-                <button type="submit" class="btn btn-dark">
-                    Надіслати
-                </button>
+            {{ render_field(form.phone, placeholder="+380XXXXXXXXX") }}
 
-            </form>
+            {{ render_field(form.subject, css_class="form-select") }}
+
+            {{ render_field(form.message, rows=5, placeholder="Введіть повідомлення") }}
+
+            {{ form.submit(class="btn btn-dark") }}
+
+        </form>
         </section>
     </div>
 
