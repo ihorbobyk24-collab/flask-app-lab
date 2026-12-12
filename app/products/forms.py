@@ -93,3 +93,5 @@ class ProductForm(FlaskForm):
 
         if field.data.as_tuple().exponent < -2:
             raise ValidationError("Допускається максимум 2 знаки після коми")
+class DeleteProductForm(FlaskForm):
+    submit = SubmitField("Видалити")

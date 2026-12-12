@@ -51,6 +51,16 @@
             class="btn btn-warning">
                 Редагувати
             </a>
+            <form method="POST"
+                action="{{ url_for('.product_delete', product_id=product.id) }}"
+                class="d-inline"
+                onsubmit="return confirm('Ви впевнені, що хочете видалити цей товар?');">
+
+                {{ delete_form.hidden_tag() }}
+
+                {{ delete_form.submit(class="btn btn-danger") }}
+
+            </form>
             <a href="{{ url_for('.product_list') }}"
                class="btn btn-dark">
                 Назад до товарів

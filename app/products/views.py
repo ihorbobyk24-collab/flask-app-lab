@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
 from flask import flash, redirect, url_for, request
-from .forms import ProductForm
+from .forms import ProductForm, DeleteProductForm
 products = [
     {
         "id": 1,
@@ -52,7 +52,8 @@ def product_detail(product_id):
     return render_template(
         'products/detail_product.html',
         title=product['name'],
-        product=product
+        product=product,
+        delete_form=DeleteProductForm()
     )
 def save_product_image(image):
     upload_dir = Path(__file__).parent / "static" / "uploads"
@@ -163,3 +164,21 @@ def product_edit(product_id):
         form=form,
         product=product
     )
+@product_bp.route('/<int:product_id>/delete', methods=['POST'])
+def product_delete(product_id):
+    form = DeleteProductForm()
+
+    if not form.validate_on_submit():
+        abort(400)
+
+    with products_table(products) as table:
+        product = table.get(Query().id == product_id)
+
+        if product is None:
+            abort(404)
+
+        table.remove(Query().id == product_id)
+
+    flash("Товар успішно видалено!", "success")
+
+    return redirect(url_for('.product_list'))
