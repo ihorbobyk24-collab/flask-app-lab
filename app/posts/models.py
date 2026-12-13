@@ -26,6 +26,12 @@ class Post(db.Model):
         Enum('news', 'publication', 'tech', 'other'),
         default='other'
     )
+    is_active: Mapped[bool] = mapped_column(
+        default=True
+    )
 
+    author: Mapped[str] = mapped_column(
+        String(20), default='Anonymous'
+    )
     def __repr__(self):
         return f'<Post(id={self.id}, title={self.title})>'
