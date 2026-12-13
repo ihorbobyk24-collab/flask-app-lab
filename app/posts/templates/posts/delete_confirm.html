@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 600px;">
+
+        <div class="card-body p-4 text-center">
+
+            <h2 class="text-danger mb-4">
+                Видалення поста
+            </h2>
+
+            <p>Ви дійсно бажаєте видалити публікацію?</p>
+
+            <h4 class="mb-3">{{ post.title }}</h4>
+
+            <p class="text-muted">
+                Цю дію неможливо скасувати.
+            </p>
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+
+                <button type="submit" class="btn btn-danger">
+                    Видалити
+                </button>
+
+                <a href="{{ url_for('posts.post_detail', id=post.id) }}"
+                   class="btn btn-secondary">
+                    Скасувати
+                </a>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

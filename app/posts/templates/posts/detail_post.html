@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+
+            <h2>{{ post.title }}</h2>
+
+            <span class="badge bg-secondary">
+                {{ post.category }}
+            </span>
+
+            <p class="text-muted mt-3">
+                Автор: {{ post.author }} |
+                {{ post.posted.strftime('%d.%m.%Y %H:%M') }}
+            </p>
+
+            <hr>
+
+            <p style="white-space: pre-wrap;">{{ post.content }}</p>
+
+            <hr>
+
+            <a href="{{ url_for('posts.post_list') }}"
+               class="btn btn-secondary">
+                Назад до публікацій
+            </a>
+
+            <a href="{{ url_for('posts.edit_post', id=post.id) }}"
+               class="btn btn-warning">
+                Редагувати
+            </a>
+
+            <a href="{{ url_for('posts.delete_post', id=post.id) }}"
+               class="btn btn-danger">
+                Видалити
+            </a>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

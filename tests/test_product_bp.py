@@ -3,7 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from app import app
+from app import create_app
+app = create_app('testing')
 
 
 class ProductBlueprintTest(unittest.TestCase):
