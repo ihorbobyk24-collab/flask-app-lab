@@ -33,9 +33,12 @@ def create_app(config_name=None):
 
     from .users import user_bp
     from .products import product_bp
+    from .posts import post_bp
+    from .posts.models import Post
 
     app.register_blueprint(user_bp)
     app.register_blueprint(product_bp)
+    app.register_blueprint(post_bp)
 
     @app.errorhandler(404)
     def not_found(error):
