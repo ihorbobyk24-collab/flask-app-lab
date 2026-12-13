@@ -2,18 +2,17 @@ import json
 from pathlib import Path
 from datetime import datetime
 
-from flask import render_template, request, flash, redirect, url_for
-from . import app
+from flask import (
+    render_template, request, flash,
+    redirect, url_for, current_app
+)
 from .forms import ContactForm
 
 
-@app.route('/')
 def main():
     return render_template('resume.html', title='Резюме')
 
 
-@app.route('/contact', methods=['GET', 'POST'])
-@app.route('/contacts', methods=['GET', 'POST'])
 def contacts():
     form = ContactForm()
 
@@ -28,7 +27,7 @@ def contacts():
         }
 
         try:
-            log_dir = Path(app.instance_path)
+            log_dir = Path(current_app.instance_path)
             log_dir.mkdir(parents=True, exist_ok=True)
 
             with open(log_dir / 'contacts.log', 'a', encoding='utf-8') as file:
@@ -51,7 +50,6 @@ def contacts():
     )
 
 
-@app.route('/homepage')
 def home():
     agent = request.user_agent
     return render_template(
@@ -59,3 +57,21 @@ def home():
         title='Головна сторінка',
         agent=agent
     )
+
+
+def register_routes(app):
+    app.add_url_rule('/', view_func=main)
+
+    app.add_url_rule(
+        '/contacts',
+        view_func=contacts,
+        methods=['GET', 'POST']
+    )
+
+    app.add_url_rule(
+        '/contact',
+        view_func=contacts,
+        methods=['GET', 'POST']
+    )
+
+    app.add_url_rule('/homepage', view_func=home)
